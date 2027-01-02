@@ -15,6 +15,8 @@ Currently, if the root filesystem is smaller than 8 GiB, a warning is emitted on
 
 Many of the examples below will reference a block device, such as `/dev/vda`. The name of the available block devices depends on the underlying infrastructure (bare metal vs cloud), and often the specific instance type. For example in AWS, some instance types have NVMe drives (`/dev/nvme*`), others use `/dev/xvda*`.
 
+Disk names such as `/dev/sda` can change between boots as the order in which the kernel detects disks changes. For a partition, use a unique partition label instead of a device name such as `/dev/sda4`. For example, the first configuration below assigns the partition label `var` and uses `/dev/disk/by-partlabel/var` to refer to that partition. In an `/etc/fstab` entry, the equivalent is `PARTLABEL=var`.
+
 If your disk configuration is simple and uses the same disk the OS was booted from then the `/dev/disk/by-id/coreos-boot-disk` link can be used to conveniently refer to that device. This link is only available during provisioning for the purpose of making it easy to refer to the same disk the OS was booted from.
 
 If you need to access other disks, you can boot a single machine with an Ignition configuration with only SSH access, and then inspect the block devices via e.g. the `lsblk` command.
